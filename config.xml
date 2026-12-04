@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TablacusExplorer>
+  <General>
+    <Version>1.56</Version>
+    <MinVersion>2026.10.7</MinVersion>
+    <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    <Level>2</Level>
+    <Creator>Moro</Creator>
+    <Options>Common:0:0</Options>
+    <License>MIT License</License>
+  </General>
+  <en>
+    <Name>favoritestree_mr</Name>
+    <Description>Organize favorites in nested groups in the left sidebar.</Description>
+  </en>
+  <ja>
+    <Name>favoritestree_mr</Name>
+    <Description>左サイドバーでお気に入りをフォルダに整理します。</Description>
+  </ja>
+</TablacusExplorer>

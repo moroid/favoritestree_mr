@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="UTF-8">
+    <title>Edit favorite links</title>
+    <link rel="stylesheet" href="../../script/index.css">
+    <script src="../../script/consts.js" charset="utf-8"></script>
+  </head>
+  <body>
+    <div id="Content"><div id="StartupStatus" role="status"></div></div>
+    <table class="footer">
+      <tr>
+        <td class="full"></td>
+        <td class="buttons"><button id="ButtonOk" class="ok" disabled>Save</button></td>
+        <td class="buttons"><button id="ButtonCancel" class="cancel"
+          onclick="window.CloseWindow ? CloseWindow() : window.close()">Cancel</button></td>
+      </tr>
+    </table>
+    <script>
+      ScriptBase = "../..";
+      LoadScript(["script/ui.js", "script/common.js"], function () {
+        LoadScripts(["script/sync.js"], [], function () {
+          Promise.resolve().then(function () {
+            return ReadTextFile(BuildPath(ui_.Installed, "addons\\favoritestree_mr\\bulk.js"));
+          }).then(function (source) {
+            if (!source) {
+              throw new Error("Missing information dialog script");
+            }
+            return new AsyncFunction(source)();
+          }).then(null, function () {
+            document.getElementById("StartupStatus").innerText = /^ja/i.test(navigator.language || "")
+              ? "一括修正画面を読み込めませんでした。"
+              : "Could not load the bulk editor.";
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
